@@ -44,9 +44,8 @@ class TestMainPage:
         main_page.open_main_page()
         main_page.click_first_ingredient()
         main_page.close_ingredient_modal()
-        main_page.wait_for_ingredient_modal_closed()
 
-        assert True
+        assert main_page.wait_for_ingredient_modal_closed()
 
     @allure.title("При добавлении ингредиента в заказ счётчик увеличивается")
     def test_add_ingredient_counter_increases(self, driver):

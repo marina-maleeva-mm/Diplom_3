@@ -1,6 +1,4 @@
 import allure
-from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
 
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
@@ -38,10 +36,12 @@ class MainPage(BasePage):
         self.click_on_element(MainPageLocators.INGREDIENT_MODAL_CLOSE_BUTTON)
 
 
-    @allure.step("Дождаться закрытия модального окна ингредиента и счезает затемнение")
+    @allure.step("Дождаться закрытия модального окна ингредиента и исчезновения затемнения")
     def wait_for_ingredient_modal_closed(self):
-        self.wait_for_invisibility_of_element(MainPageLocators.INGREDIENT_MODAL)
-        self.wait_for_overlay_disappear(MainPageLocators.MODAL_OVERLAY)
+        return (
+            self.wait_for_invisibility_of_element(MainPageLocators.INGREDIENT_MODAL)
+            and self.wait_for_overlay_disappear(MainPageLocators.MODAL_OVERLAY)
+        )
 
 
     @allure.step("Получить значение счётчика первого ингредиента")
@@ -66,12 +66,7 @@ class MainPage(BasePage):
 
     @allure.step("Получить номер созданного заказа")
     def get_order_number(self):
-        WebDriverWait(self.driver, 20).until_not(
-            expected_conditions.text_to_be_present_in_element(
-                MainPageLocators.ORDER_NUMBER,
-                "9999"
-            )
-        )
+        self.wait_for_text_not_in_element(MainPageLocators.ORDER_NUMBER, "9999", timeout=20)
         order_number_text = self.get_text_from_element(MainPageLocators.ORDER_NUMBER)
         return order_number_text.lstrip("0")
     

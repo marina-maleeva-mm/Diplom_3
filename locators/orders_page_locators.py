@@ -9,3 +9,4 @@ class OrdersPageLocators:
 
     ORDERS_IN_WORK = By.XPATH, "//ul[contains(@class, 'OrderFeed_orderListReady')]/li[contains(@class, 'text_type_digits-default')]"
     ORDER_NUMBER_IN_FEED = By.XPATH, "//p[contains(@class, 'text_type_digits-default')]"
+    ORDER_NUMBER_IN_WORK = By.XPATH, "//ul[contains(@class, 'OrderFeed_orderListReady')]/li[text()='{}']"

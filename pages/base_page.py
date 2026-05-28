@@ -42,7 +42,7 @@ class BasePage:
         return self.driver.current_url
 
     def wait_for_url_contains(self, url_part, timeout=10):
-        WebDriverWait(self.driver, timeout).until(
+        return WebDriverWait(self.driver, timeout).until(
             expected_conditions.url_contains(url_part)
         )
 
@@ -50,7 +50,7 @@ class BasePage:
         return self.find_visible_element(locator, timeout)
 
     def wait_for_invisibility_of_element(self, locator, timeout=10):
-        WebDriverWait(self.driver, timeout).until(
+        return WebDriverWait(self.driver, timeout).until(
             expected_conditions.invisibility_of_element_located(locator)
         )
 
@@ -66,7 +66,7 @@ class BasePage:
         actions.release().perform()
 
     def wait_for_overlay_disappear(self, locator, timeout=10):
-        WebDriverWait(self.driver, timeout).until(
+        return WebDriverWait(self.driver, timeout).until(
             expected_conditions.invisibility_of_element_located(locator)
         )
 
@@ -100,3 +100,18 @@ class BasePage:
     """
 
         self.driver.execute_script(script, source, target)
+
+    def wait_for_text_not_in_element(self, locator, text, timeout=20):
+        return WebDriverWait(self.driver, timeout).until_not(
+            expected_conditions.text_to_be_present_in_element(locator, text)
+        )
+    
+    def wait_for_number_to_be_greater_than(self, locator, number, timeout=30):
+        def number_is_greater_than(driver):
+            element_text = driver.find_element(*locator).text
+            return int(element_text) > number
+
+        return WebDriverWait(self.driver, timeout).until(number_is_greater_than)
+    
+    def refresh_page(self):
+        self.driver.refresh()

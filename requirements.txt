@@ -1,4 +1,4 @@
-pytest
-selenium
-requests
-allure-pytest
+pytest==8.4.0
+selenium==4.33.0
+allure-pytest==2.15.0
+webdriver-manager==4.0.2

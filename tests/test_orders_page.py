@@ -21,8 +21,12 @@ class TestOrdersPage:
         login_page.login(user["email"], user["password"])
         main_page.add_first_ingredient_to_order()
         main_page.create_order()
+        main_page.get_order_number()
+        main_page.close_order_modal()
 
         orders_page.open_orders_page()
+        orders_page.refresh_orders_page()
+        orders_page.wait_for_total_orders_counter_changed(counter_before)
         counter_after = orders_page.get_total_orders_counter()
 
         assert counter_after > counter_before
@@ -40,8 +44,12 @@ class TestOrdersPage:
         login_page.login(user["email"], user["password"])
         main_page.add_first_ingredient_to_order()
         main_page.create_order()
+        main_page.get_order_number()
+        main_page.close_order_modal()
 
         orders_page.open_orders_page()
+        orders_page.refresh_orders_page()
+        orders_page.wait_for_today_orders_counter_changed(counter_before)
         counter_after = orders_page.get_today_orders_counter()
 
         assert counter_after > counter_before

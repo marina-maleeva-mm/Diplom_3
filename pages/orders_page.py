@@ -3,9 +3,7 @@ import allure
 from locators.orders_page_locators import OrdersPageLocators
 from pages.base_page import BasePage
 from urls import Urls
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions
-import time
+
 
 
 class OrdersPage(BasePage):
@@ -32,6 +30,29 @@ class OrdersPage(BasePage):
 
     @allure.step("Проверить, что номер заказа есть в разделе В работе")
     def is_order_number_in_work(self, order_number):
-        time.sleep(15)
-        return order_number in self.get_orders_in_work()
+        order_number_locator = (
+            OrdersPageLocators.ORDER_NUMBER_IN_WORK[0],
+            OrdersPageLocators.ORDER_NUMBER_IN_WORK[1].format(order_number)
+        )
+        return self.find_visible_element(order_number_locator, timeout=20).is_displayed()
     
+    @allure.step("Дождаться изменения счётчика Выполнено за всё время")
+    def wait_for_total_orders_counter_changed(self, counter_before):
+        return self.wait_for_number_to_be_greater_than(
+            OrdersPageLocators.TOTAL_ORDERS_COUNTER,
+            counter_before,
+            timeout=30
+        )
+
+
+    @allure.step("Дождаться изменения счётчика Выполнено за сегодня")
+    def wait_for_today_orders_counter_changed(self, counter_before):
+        return self.wait_for_number_to_be_greater_than(
+            OrdersPageLocators.TODAY_ORDERS_COUNTER,
+            counter_before,
+            timeout=30
+        )
+    
+    @allure.step("Обновить страницу ленты заказов")
+    def refresh_orders_page(self):
+        self.refresh_page()
